@@ -20,7 +20,7 @@ URAN — bu O‘zbekistondagi dasturchilar uchun yaratilgan ochiq manbali AI yor
 ---
 
 ## 🧱 Loyihaning tuzilmasi
-
+```
 uran/
 ├── uran/ # Asosiy modul (chatbot, config, tts, stt)
 │ ├── chatbot.py
@@ -41,7 +41,7 @@ uran/
 ├── requirements.txt # Kerakli kutubxonalar ro‘yxati
 ├── README.md # Ushbu hujjat
 └── LICENSE # Litsenziya (MIT/Apache)
-
+```
 
 ---
 
