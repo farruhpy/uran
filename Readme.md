@@ -1,25 +1,23 @@
-📘 README.md — Boshlang‘ich Versiya
-
-# 🤖 URAN – Universal Retrieval-Augmented AI for Uzbek Developers
+# URAN – Universal Retrieval-Augmented AI for Uzbek Developers
  URAN - (Universal Retrieval-Augmented Network)
 
 URAN — bu O‘zbekistondagi dasturchilar uchun yaratilgan ochiq manbali AI yordamchi chatbot bo‘lib, sizga o‘z loyihangizga ovozli yoki matnli sun’iy intellekt funksiyasini oson integratsiya qilish imkonini beradi.
 
 ---
 
-## 🚀 Xususiyatlari
+##  Xususiyatlari
 
-- 🧠 RAG (Retrieval-Augmented Generation) asosida muloqot
-- 🎤 Real-time voice chat (STT + LLM + TTS)
-- 💬 CLI orqali matnli muloqot
-- 🌐 Azure OpenAI + HuggingFace model integratsiyasi
-- 🌍 O‘zbek, rus va ingliz tillarini qo‘llab-quvvatlaydi
-- 🔁 Flexible konfiguratsiya va sozlanmalar
-- 📦 Oson integratsiya uchun modulli tuzilma
+-  RAG (Retrieval-Augmented Generation) asosida muloqot
+-  Real-time voice chat (STT + LLM + TTS)
+-  CLI orqali matnli muloqot
+-  Azure OpenAI + HuggingFace model integratsiyasi
+-  O‘zbek, rus va ingliz tillarini qo‘llab-quvvatlaydi
+-  Flexible konfiguratsiya va sozlanmalar
+-  Oson integratsiya
 
 ---
 
-## 🧱 Loyihaning tuzilmasi
+## Loyihaning tuzilmasi
 ```
 uran/
 ├── uran/ # Asosiy modul (chatbot, config, tts, stt)
@@ -60,8 +58,8 @@ pip install -r requirements.txt
 
 cp .env.template .env
 
-👉 API kalitlar va sozlamalarni to‘ldiring.
-🧪 Ishga tushirish
+ API kalitlar va sozlamalarni to‘ldiring.
+ Ishga tushirish
 🔹 Text chat (CLI):
 
 python uran/cli/text_chat.py
@@ -80,7 +78,7 @@ python uran/cli/voice_chat.py
 
     Chroma DB (RAG vektorlash)
 
-    Aisha STT (O‘zbek tilini tushunuvchi)
+    Aisha STT (O‘zbek tili uchun)
 
     Edge TTS (Microsoft Speech synthesis)
 
