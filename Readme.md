@@ -1,91 +1,127 @@
 # URAN – Universal Retrieval-Augmented AI for Uzbek Developers
- URAN - (Universal Retrieval-Augmented Network)
 
-URAN — bu O‘zbekistondagi dasturchilar uchun yaratilgan ochiq manbali AI yordamchi chatbot bo‘lib, sizga o‘z loyihangizga ovozli yoki matnli sun’iy intellekt funksiyasini oson integratsiya qilish imkonini beradi.
-
----
-
-##  Xususiyatlari
-
--  RAG (Retrieval-Augmented Generation) asosida muloqot
--  Real-time voice chat (STT + LLM + TTS)
--  CLI orqali matnli muloqot
--  Azure OpenAI + HuggingFace model integratsiyasi
--  O‘zbek, rus va ingliz tillarini qo‘llab-quvvatlaydi
--  Flexible konfiguratsiya va sozlanmalar
--  Oson integratsiya
+**URAN** — bu O‘zbekiston dasturchilari uchun ochiq manbali sun’iy intellekt yordamchi tizimi bo‘lib, foydalanuvchiga matn va ovoz orqali real vaqt rejimida chatbot bilan muloqot qilish imkonini beradi. URAN modulli arxitekturaga ega bo‘lib, uni oson integratsiya qilish va kengaytirish mumkin.
 
 ---
 
-## 🧱 Loyihaning tuzilmasi
-```
+## Xususiyatlari
+
+- Retrieval-Augmented Generation (RAG) asosida kontekstli muloqot
+- Real-time voice chat: nutqni matnga (STT), AI javob, va matndan nutqqa (TTS)
+- Azure OpenAI yoki Gemini (Google) kabi LLM provayderlarini qo‘llab-quvvatlaydi
+- Aisha STT (pullik) yoki Google STT (bepul) tanlovi
+- LM Studio orqali lokal LLM integratsiyasi
+- O‘zbek, rus va ingliz tillari uchun tayyor
+- CLI orqali tekstli yoki ovozli muloqot imkoniyati
+- Hissa qo‘shish uchun qulay modul tuzilmasi
+
+---
+
+## Loyihaning Tuzilmasi
+
 uran/
 ├── uran/ # Asosiy modul (chatbot, config, tts, stt)
-│ ├── chatbot.py
-│ ├── config.py
-│ ├── stt.py
-│ ├── tts.py
+│ ├── chatbot.py # LLM logikasi
+│ ├── config.py # Sozlamalar
+│ ├── stt.py # Nutqni matnga aylantirish (STT)
+│ ├── tts.py # Matndan nutqqa (TTS)
 │ └── system_instruction.txt
 │
-├── cli/ # Terminal interfeyslari
+├── cli/ # Komandali interfeys
 │ ├── voice_chat.py
 │ └── text_chat.py
 │
-├── data/ # RAG uchun matnlar
+├── data/ # RAG uchun matn hujjatlari
 │ └── example.txt
 │
-├── logs/ # Suhbat loglari
+├── logs/ # Suhbatlar arxivi
 ├── .env.template # Sozlamalar namunasi
-├── requirements.txt # Kerakli kutubxonalar ro‘yxati
-├── README.md # Ushbu hujjat
-└── LICENSE # Litsenziya (MIT/Apache)
+├── requirements.txt # Kutubxonalar ro‘yxati
+├── README.md
+└── LICENSE
+
 
 ---
 
-## ⚙️ Boshlang‘ich sozlash
+## Boshlang‘ich Sozlash
 
 1. Repozitoriyani klon qiling:
+
 ```bash
 git clone https://github.com/farruhpy/uran.git
 cd uran
 
-    Kutubxonalarni o‘rnating:
+    Kerakli kutubxonalarni o‘rnating:
 
 pip install -r requirements.txt
 
-    .env fayl yarating .env.template asosida:
+    Sozlamalarni kiriting:
 
 cp .env.template .env
 
- API kalitlar va sozlamalarni to‘ldiring.
- Ishga tushirish
-🔹 Text chat (CLI):
+.env faylini tahrirlab, kerakli API kalitlarini va sozlamalarni kiriting:
+
+    LLM_PROVIDER = azure | gemini | local
+
+    STT_PROVIDER = aisha | google
+
+    GEMINI_API_KEY, AZURE_OPENAI_API_KEY, va boshqalar
+
+    Ishga tushiring:
+
+🔹 Matnli chatbot (CLI):
 
 python uran/cli/text_chat.py
 
-🔹 Voice chat:
+🔹 Ovozli chatbot:
 
 python uran/cli/voice_chat.py
 
-📎 Texnologiyalar
+In-house Foydalanish Mumkinmi?
 
-    LangChain
+Ha. URAN modulli arxitekturasi tufayli korxona ichidagi (on-premise) sharoitda quyidagicha foydalanish mumkin:
 
-    Azure OpenAI API
+    LM Studio yoki Ollama orqali lokal LLM'lar (GPT4All, Mistral, Phi, LLaMA) ulanishi
 
-    HuggingFace Embeddings
+    Ichki hujjatlar bilan RAG bazasi yaratish
 
-    Chroma DB (RAG vektorlash)
+    Internetga ulanmasdan, maxfiy ma’lumotlar asosida ishlatish
 
-    Aisha STT (O‘zbek tili uchun)
+Lokal LLM: LM Studio orqali
 
-    Edge TTS (Microsoft Speech synthesis)
+Agar siz LM Studio o‘rnatgan bo‘lsangiz, quyidagilarni bajaring:
+
+    LM Studio da OpenAI compatible server ni yoqing
+
+    .env faylida:
+
+LLM_PROVIDER=local
+LOCAL_LLM_ENDPOINT=http://localhost:1234/v1
+LOCAL_LLM_MODEL=TheBloke_Mistral-7B-Instruct-v0.1-GGUF
+
+    URAN avtomatik tarzda lokal modelni ishlatadi
+
+Texnologiyalar
 
     Python 3.10+
 
-🤝 Hissa qo‘shish
+    LangChain
 
-Pull requestlar ochiq! Yangi STT, TTS provayderlar qo‘shing, interfeyslar ishlab chiqing yoki xatolarni tuzating.
-📄 Litsenziya
+    Azure OpenAI / Gemini API
 
-MIT License. Bepul foydalaning, modifikatsiya qiling, va tarqating.
+    HuggingFace Embeddings
+
+    ChromaDB 
+
+    Aisha STT yoki Google STT
+
+    Edge TTS (Microsoft Speech Synthesis)
+
+    LM Studio (lokal LLMlar uchun)
+
+Hissa Qo‘shish
+
+Pull requestlar ochiq.
+Litsenziya
+
+MIT License — bepul foydalanish, o‘zgartirish va tarqatish huquqini beradi.
