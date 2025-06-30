@@ -28,7 +28,7 @@
 | STT (Google)        | <1s            |
 | LLM (OpenAI Azure)  | ~1.3s          |
 | LLM (Gemini 2 Lite) | ~2s            |
-| TTS                 | ~1s            |
+| Edge TTS            | ~1s            |
 
 > Intel i3-1215u, 8GB RAM
 
