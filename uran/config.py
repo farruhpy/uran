@@ -55,5 +55,5 @@ Question:
 Answer:"""
 
 MESSAGES = [
-    {"role": "system", "content": SYSTEM_INSTRUCTION or "You are a helpful assistant."}
+    {"role": "system", "content": SYSTEM_INSTRUCTION or "You are a helpful assistant. Answer Only in Uzbek language."}
 ]
