@@ -20,4 +20,7 @@ logs/
 *.wav
 *.mp3
 
-chromadb/
+# ChromaDB (faqat papka, ichidagi fayllar push bo‘lmasin)
+chroma_db/*
+!chroma_db/.gitkeep
+
