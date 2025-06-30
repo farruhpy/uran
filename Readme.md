@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/0/PIA01492-1.jpg?w=2188&h=2185&fit=clip&crop=faces%2Cfocalpoint" alt="Uranus NASA" width="400"/>
+</p>
+<p align="center"><em>Uranus sayyorasining NASA tomonidan olingan rasmi. Ushbu loyiha nomiga mos ravishda tanlandi.</em></p>
+
 # URAN – Universal Retrieval-Augmented AI for Uzbek Developers
 
 **URAN** — bu O‘zbekiston dasturchilari uchun ochiq manbali sun’iy intellekt yordamchi tizimi bo‘lib, foydalanuvchiga matn va ovoz orqali real vaqt rejimida chatbot bilan muloqot qilish imkonini beradi.
@@ -6,13 +11,12 @@
 ## Xususiyatlari
 
 - Retrieval-Augmented Generation (RAG) asosida kontekstli muloqot
-- Real-time voice chat: nutqni matnga (STT), AI javob, va matndan nutqqa (TTS)
+- Real-time voice chat: VAD -- > STT -- > LLM -- > TTS -- > Output
 - Azure OpenAI yoki Gemini (Google) kabi LLM provayderlarini qo‘llab-quvvatlaydi
-- Aisha STT (pullik) yoki Google STT (bepul) tanlovi
+- Aisha STT (Aniqroq va shevalarda sifatli transkripiya) yoki Google STT (bepul, tezroq)
 - LM Studio orqali lokal LLM integratsiyasi
-- O‘zbek, rus va ingliz tillari uchun tayyor
-- CLI orqali tekstli yoki ovozli muloqot imkoniyati
-- Hissa qo‘shish uchun qulay modul tuzilmasi
+- Multilingual
+- CLI orqali text yoki voice chat
 
 ---
 
@@ -23,8 +27,8 @@ uran/
 ├── uran/                # Asosiy modul (chatbot, config, tts, stt)
 │   ├── chatbot.py       # LLM logikasi
 │   ├── config.py        # Sozlamalar
-│   ├── stt.py           # Nutqni matnga aylantirish (STT)
-│   ├── tts.py           # Matndan nutqqa (TTS)
+│   ├── stt.py           # STT
+│   ├── tts.py           # TTS
 │   └── system_instruction.txt
 │
 ├── cli/                 # Komandali interfeys
@@ -34,9 +38,9 @@ uran/
 ├── data/                # RAG uchun matn hujjatlari
 │   └── example.txt
 │
-├── logs/                # Suhbatlar arxivi
-├── .env.template        # Sozlamalar namunasi
-├── requirements.txt     # Kutubxonalar ro‘yxati
+├── logs/                # Log
+├── .env.template        # template env
+├── requirements.txt     # dependencies
 ├── README.md
 └── LICENSE
 ```
@@ -84,13 +88,12 @@ uran/
 
 ## In-house (Lokal) Foydalanish
 
-URAN modulli arxitekturasi tufayli korxona ichida quyidagicha ishlatish mumkin:
 
-- **Lokal LLM:** LM Studio yoki Ollama orqali (GPT4All, Mistral, Phi, LLaMA va boshqalar)
+- **Local Modellar:** LLM uchun: LM Studio yoki Ollama orqali (GPT4All, Mistral, Phi, LLaMA va boshqalar)
 - **Ichki hujjatlar bilan RAG bazasi yaratish**
 - **Internetga ulanmasdan, maxfiy ma’lumotlar asosida ishlatish**
 
-### Lokal LLM: LM Studio orqali
+### Local LLM: LM Studio orqali
 
 1. **LM Studio-da OpenAI compatible server ni yoqing.**
 2. `.env` faylini quyidagicha sozlang:
