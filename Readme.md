@@ -3,7 +3,7 @@
 </p>
 <p align="center"><em>---</em></p>
 
-# URAN – Universal Retrieval-Augmented AI for Uzbek Developers
+# URAN – Universal Retrieval-Augmented AI for Developers
 
 **URAN** — bu dasturchilar uchun ochiq manbali sun’iy intellekt yordamchi tizimi bo‘lib, foydalanuvchiga matn va ovoz orqali real vaqt rejimida chatbot bilan muloqot qilish imkonini beradi.
 
