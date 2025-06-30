@@ -39,7 +39,6 @@ uran/
 ├── requirements.txt # Kerakli kutubxonalar ro‘yxati
 ├── README.md # Ushbu hujjat
 └── LICENSE # Litsenziya (MIT/Apache)
-```
 
 ---
 

@@ -10,6 +10,7 @@ from langchain.schema import Document
 
 from uran.config import Config, SYSTEM_INSTRUCTION, TEMPLATE_PROMPT
 from openai import AzureOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI 
 
 logger = logging.getLogger(__name__)
 
@@ -17,12 +18,21 @@ class URANBot:
     """URAN: Universal Retrieval-Augmented Network Chatbot"""
 
     def __init__(self):
-        """Initialize components: OpenAI, embeddings, RAG, logging, session"""
-        self.client = AzureOpenAI(
-            api_key=Config.AZURE_OPENAI_API_KEY,
-            azure_endpoint=Config.AZURE_OPENAI_ENDPOINT,
-            api_version=Config.AZURE_OPENAI_API_VERSION
-        )
+
+        if Config.LLM_PROVIDER == "azure":
+            from openai import AzureOpenAI
+            self.client = AzureOpenAI(
+                api_key=Config.AZURE_OPENAI_API_KEY,
+                azure_endpoint=Config.AZURE_OPENAI_ENDPOINT,
+                api_version=Config.AZURE_OPENAI_API_VERSION
+            )
+            self.use_azure = True
+        elif Config.LLM_PROVIDER == "gemini":
+            self.client = ChatGoogleGenerativeAI(
+                model="gemini-2.0-flash-lite",
+                google_api_key=Config.GEMINI_API_KEY
+            )
+            self.use_azure = False
         self.embeddings = HuggingFaceEmbeddings(model_name=Config.EMBEDDING_MODEL)
         self.vectordb = None
         self.use_rag = self._initialize_rag()
@@ -96,7 +106,7 @@ class URANBot:
             return ""
 
     async def generate_response(self, user_message: str, rag_context: str) -> str:
-        """Generate a response using Azure OpenAI"""
+        """Generate a response using selected LLM provider (Azure or Gemini)"""
         try:
             self.conversation_history.append({"role": "user", "content": user_message})
 
@@ -108,18 +118,28 @@ class URANBot:
                 prompt_content = SYSTEM_INSTRUCTION + "\n" + user_message
 
             messages = [{"role": "system", "content": SYSTEM_INSTRUCTION}]
-            messages.extend(self.conversation_history[-6:])
+            messages.extend(self.conversation_history[-6:])  # so'nggi 6 ta xabar
 
-            response = await asyncio.to_thread(self.client.chat.completions.create,
-                model=Config.AZURE_OPENAI_DEPLOYMENT_NAME,
-                messages=messages,
-                temperature=0.7,
-                max_tokens=800
-            )
+            if self.use_azure:
+                # Azure OpenAI bilan so‘rov yuborish
+                response = await asyncio.to_thread(
+                    self.client.chat.completions.create,
+                    model=Config.AZURE_OPENAI_DEPLOYMENT_NAME,
+                    messages=messages,
+                    temperature=0.7,
+                    max_tokens=800
+                )
+                ai_response = response.choices[0].message.content
+            else:
+                # Gemini bilan so‘rov yuborish (langchain_google_genai)
+                prompt = prompt_content
+                ai_response = self.client.invoke(input=prompt)
+                if hasattr(ai_response, "content"):
+                    ai_response = ai_response.content
 
-            ai_response = response.choices[0].message.content
             self.conversation_history.append({"role": "assistant", "content": ai_response})
             return ai_response
+
         except Exception as e:
             logger.error(f"❌ Error generating response: {e}")
             return "Xatolik yuz berdi."
