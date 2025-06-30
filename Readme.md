@@ -1,7 +1,7 @@
 <p align="center">
   <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/0/PIA01492-1.jpg?w=2188&h=2185&fit=clip&crop=faces%2Cfocalpoint" alt="Uranus NASA" width="400"/>
 </p>
-<p align="center"><em>Uranus sayyorasining NASA tomonidan olingan rasmi. Ushbu loyiha nomiga mos ravishda tanlandi.</em></p>
+<p align="center"><em>---</em></p>
 
 # URAN – Universal Retrieval-Augmented AI for Uzbek Developers
 
