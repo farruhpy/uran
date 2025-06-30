@@ -1,5 +1,5 @@
 import aiohttp
-import speech_recognition as sr  # pip install SpeechRecognition
+import speech_recognition as sr 
 from .config import Config
 
 async def stt(aiohttp_session: aiohttp.ClientSession, audio_file_path: str) -> str:

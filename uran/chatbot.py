@@ -118,10 +118,10 @@ class URANBot:
                 prompt_content = SYSTEM_INSTRUCTION + "\n" + user_message
 
             messages = [{"role": "system", "content": SYSTEM_INSTRUCTION}]
-            messages.extend(self.conversation_history[-6:])  # so'nggi 6 ta xabar
+            messages.extend(self.conversation_history[-6:])  # so'nggi 6 ta chat 
 
             if self.use_azure:
-                # Azure OpenAI bilan so‘rov yuborish
+                # Azure OpenAI bilan request
                 response = await asyncio.to_thread(
                     self.client.chat.completions.create,
                     model=Config.AZURE_OPENAI_DEPLOYMENT_NAME,
@@ -131,7 +131,7 @@ class URANBot:
                 )
                 ai_response = response.choices[0].message.content
             else:
-                # Gemini bilan so‘rov yuborish (langchain_google_genai)
+                # Gemini bilan request
                 prompt = prompt_content
                 ai_response = self.client.invoke(input=prompt)
                 if hasattr(ai_response, "content"):

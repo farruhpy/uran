@@ -1,7 +1,6 @@
 import os
 from dotenv import load_dotenv
 
-# .env faylni yuklash
 load_dotenv()
 
 class Config:
@@ -30,7 +29,7 @@ class Config:
     AISHA_API_KEY = os.getenv("AISHA_API_KEY")
     STT_LANGUAGE = os.getenv("STT_LANGUAGE", "uz-UZ")
 
-    # RAG fayllari
+    # RAG files
     TEXT_FILE_PATH = os.getenv("TEXT_FILE_PATH", "data/example.txt")
     CHROMA_DB_DIR = os.getenv("CHROMA_DB_DIR", "chroma_db")
 

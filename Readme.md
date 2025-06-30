@@ -129,6 +129,16 @@ URAN avtomatik tarzda lokal modelni ishlatadi.
 
 ---
 
+## Qo'shimcha ma'lumotlar
+
+- **RAG uchun ma'lumotlar**: `data/example.txt` fayliga yoziladi.
+- **Prompt (system instruction)**: `uran/system_instruction.txt` faylida saqlanadi.
+- **Voice mode**: Ovoz avtomatik ijro etilishi uchun `voice_chat.py` faylida `playsound` modulidan foydalaniladi (bu funksiyani o‘chirib/yoqib qo‘yish mumkin).
+- **Audio chiqishi**: Har bir javobning ovozli fayli `output.mp3` sifatida saqlanadi.
+- **Short-term memory**: Suhbat konteksti va qisqa muddatli xotira ChromaDB (vektorli baza) orqali saqlanadi.
+
+---
+
 ## Texnologiyalar
 
 - Python 3.10+

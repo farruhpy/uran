@@ -18,11 +18,11 @@ async def main():
         # RAG kontekstni olish
         rag_context = await bot.get_rag_context(user_input, user_id="cli_user")
 
-        # AI javobini olish
+        # AI response
         response = await bot.generate_response(user_input, rag_context)
         print(f"URAN: {response}\n")
 
-        # Suhbatni saqlash
+        # Save conversation
         await bot.save_conversation(user_input, response, user_id="cli_user")
 
     await bot.close_aiohttp_session()

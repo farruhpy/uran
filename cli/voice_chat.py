@@ -14,7 +14,7 @@ from uran.chatbot import URANBot
 from uran.config import MESSAGES
 
 
-# Logging sozlamalari
+# Logging parameters
 logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     level=logging.INFO,
@@ -25,7 +25,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Vaqt monitoring loglari
+# Time monitoring
 timing_logger = logging.getLogger("timing")
 timing_logger.setLevel(logging.INFO)
 timing_file_handler = logging.FileHandler("logs/timing.log")
@@ -38,7 +38,7 @@ async def main():
     bot = URANBot()
     await bot.create_aiohttp_session()
 
-    # Audio sozlamalar
+    # Audio parameters
     FORMAT = np.int16
     CHANNELS = 1
     RATE = 16000
@@ -115,12 +115,12 @@ async def main():
                 tts_duration = time.time() - tts_start
                 timing_logger.info(f"TTS: {tts_duration:.2f} sek")
 
-                # Ovoz o‘ynatish (tanlovga ko‘ra)
+                # Play audio (depends on the config)
                 try:
                     import playsound
                     playsound.playsound(audio_file)
                 except Exception as e:
-                    logger.error(f"Ovozni ijro etishda xatolik: {e}")
+                    logger.error(f"Audio play error: {e}")
 
                 await bot.save_conversation(user_message, response, "default_user")
             else:
