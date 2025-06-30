@@ -19,3 +19,5 @@ logs/
 *.temp
 *.wav
 *.mp3
+
+chromadb/
