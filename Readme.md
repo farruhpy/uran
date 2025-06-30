@@ -20,6 +20,20 @@
 
 ---
 
+## O‘rtacha response vaqtlari
+
+| Komponent           | O‘rtacha vaqt   |
+|---------------------|----------------|
+| STT (Aisha)         | ~2s            |
+| STT (Google)        | <1s            |
+| LLM (OpenAI Azure)  | ~1.3s          |
+| LLM (Gemini 2 Lite) | ~2s            |
+| TTS                 | ~1s            |
+
+> Intel i3-1215u, 8GB RAM
+
+---
+
 ## Loyihaning Tuzilmasi
 
 ```plaintext
@@ -79,11 +93,20 @@ uran/
         ```bash
         python uran/cli/text_chat.py
         ```
+
+    
     - **Ovozli chatbot:**
         ```bash
         python uran/cli/voice_chat.py
-        ```
 
+        ```
+    - **Agar muammo bo'lsa:**
+        ```bash
+        python -m cli.voice_chat
+        ```
+        ```bash
+        python -m cli.text_chat
+        ```
 ---
 
 ## In-house (Lokal) Foydalanish
@@ -127,6 +150,6 @@ Pull requestlar ochiq — yangi STT, TTS provayderlar qo‘shing, interfeyslar i
 
 ## Litsenziya
 
-MIT License — bepul foydalanish, o‘zgartirish va tarqatish huquqini beradi.
+MIT License 
 
 ---
