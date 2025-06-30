@@ -5,7 +5,22 @@
 
 # URAN – Universal Retrieval-Augmented AI for Uzbek Developers
 
-**URAN** — bu O‘zbekiston dasturchilari uchun ochiq manbali sun’iy intellekt yordamchi tizimi bo‘lib, foydalanuvchiga matn va ovoz orqali real vaqt rejimida chatbot bilan muloqot qilish imkonini beradi.
+**URAN** — bu dasturchilar uchun ochiq manbali sun’iy intellekt yordamchi tizimi bo‘lib, foydalanuvchiga matn va ovoz orqali real vaqt rejimida chatbot bilan muloqot qilish imkonini beradi.
+
+---
+
+## Loyiha maqsadi va qo‘llanilishi
+
+Ushbu loyiha — o‘z loyihasiga AI assistant yoki chatbot integratsiya qilmoqchi bo‘lgan dasturchilar uchun tayyor, oson moslashtiriladigan RAG chatbot platformasidir.
+
+**Qo‘llash mumkin bo‘lgan yo‘nalishlar:**
+- Chat support (onlayn assistant)
+- AI call center (virtual operator)
+- O‘quv portallar va bilim bazalari
+- Ichki korporativ assistant
+- Mobil va web ilovalar uchun AI assistant
+- Yana boshqa ko‘plab AI assistant integratsiyalari
+
 ---
 
 ## Xususiyatlari
